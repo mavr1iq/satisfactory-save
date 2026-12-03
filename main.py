@@ -51,11 +51,6 @@ def from_git_to_git_save(save_name):
             git_time = file.replace(save_name, '').replace('.sav', '').strip()
             git_file = file
 
-    print(datetime.fromtimestamp(os.path.getmtime(file_path)))
-    print(datetime.strptime(git_time, '%Y-%m-%d %H-%M-%S'))
-
-    print((datetime.fromtimestamp(os.path.getmtime(file_path)) < datetime.strptime(git_time, '%Y-%m-%d %H-%M-%S')))
-
     if file_path == '' or (datetime.fromtimestamp(os.path.getmtime(file_path)) < datetime.strptime(git_time, '%Y-%m-%d %H-%M-%S')):
         # save from git is newer or doesn't exist locally
         print('pulling from git')
@@ -73,7 +68,7 @@ def from_git_to_git_save(save_name):
         file_time = datetime.strftime(datetime.fromtimestamp(os.path.getmtime(file_path)), '%Y-%m-%d %H-%M-%S')
         shutil.copy(file_path, f'{root_path}')
         shutil.move(f'{root_path + '\\' + file_path.split('\\')[-1]}', f'{root_path + '\\' + save_name} {file_time}.sav')
-        subprocess.run(['git', 'add', f'{save_name} {file_time}.sav'], cwd=root_path)
+        subprocess.run(['git', 'add', f'.'], cwd=root_path)
         subprocess.run(['git', 'commit', '-m', f'"{file_time} {save_name}.sav"'], cwd=root_path)
         subprocess.run(['git', 'push'], cwd=root_path)
         os.remove(f'{root_path + '\\' + save_name} {git_time}.sav')
