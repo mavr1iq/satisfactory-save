@@ -51,7 +51,7 @@ def from_git_to_git_save(save_name):
             git_time = file.replace(save_name, '').replace('.sav', '').strip()
             git_file = file
 
-    if file_path == '' or (datetime.fromtimestamp(os.path.getmtime(file_path)) < datetime.strptime(git_time, '%Y-%m-%d %H-%M-%S')):
+    if git_time != '' and (file_path == '' or (datetime.fromtimestamp(os.path.getmtime(file_path)) < datetime.strptime(git_time, '%Y-%m-%d %H-%M-%S'))):
         # save from git is newer or doesn't exist locally
         print('pulling from git')
         subprocess.run(['git', 'pull'], cwd=root_path)
