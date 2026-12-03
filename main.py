@@ -68,7 +68,9 @@ def from_git_to_git_save(save_name):
         file_time = datetime.strftime(datetime.fromtimestamp(os.path.getmtime(file_path)), '%Y-%m-%d %H-%M-%S')
         shutil.copy(file_path, f'{root_path}')
         shutil.move(f'{root_path + '\\' + file_path.split('\\')[-1]}', f'{root_path + '\\' + save_name} {file_time}.sav')
-        if git_time != '':
+        print(git_time)
+        print(file_time)
+        if git_time != '' and git_time != file_time:
             os.remove(f'{root_path + '\\' + save_name} {git_time}.sav')
         subprocess.run(['git', 'add', f'.'], cwd=root_path)
         subprocess.run(['git', 'commit', '-m', f'"{file_time} {save_name}.sav"'], cwd=root_path)
